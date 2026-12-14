@@ -130,9 +130,7 @@ the cache may expire. Ember can't keep a sleeping computer awake.
 
 **Will it fire while I'm working?** A tick waits until Claude is idle, and it's one line, so you'll barely notice it.
 
-## Made by
-
-<!-- MAKER-SECTION: written before this repo goes public -->
+<!-- maker-section -->
 
 ## License
 
