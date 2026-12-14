@@ -1,4 +1,6 @@
-# 🔥 Ember: get 95% of your Claude tokens back
+# ⚡ Install this and get 40x your Claude Code usage ⚡
+
+## 🔥 Ember: get 95% of your Claude tokens back. Free.
 
 **Stop paying Claude to re-read your own work.**
 
