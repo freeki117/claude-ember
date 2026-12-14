@@ -1,0 +1,10 @@
+{
+  "name": "ember",
+  "version": "0.1.0",
+  "description": "Keep your Claude Code session's prompt cache warm while you step away: one tiny turn every ~55 minutes for the hours you choose, then it stops.",
+  "license": "MIT",
+  "author": {
+    "name": "freeki117",
+    "url": "https://github.com/freeki117"
+  }
+}

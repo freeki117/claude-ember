@@ -1,0 +1,14 @@
+{
+  "name": "claude-ember",
+  "owner": {
+    "name": "freeki117"
+  },
+  "plugins": [
+    {
+      "name": "ember",
+      "source": "./",
+      "description": "Keep your Claude Code session's prompt cache warm while you step away."
+    }
+  ],
+  "description": "Ember: keep your Claude Code session's prompt cache warm while you step away."
+}
