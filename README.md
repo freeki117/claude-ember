@@ -1,4 +1,17 @@
-# Ember
+# 🔥 Ember: get 95% of your Claude tokens back
+
+**Stop paying Claude to re-read your own work.**
+
+Every time you walk away, the clock runs out. You come back, type one message, and Claude re-reads your ENTIRE conversation from scratch. That's about 1.4 million tokens gone on one "where were we?"
+
+Ember keeps the fire lit. One tiny ping while you're gone: **about 35K tokens instead of 1.4 million.** Every single time.
+
+- 💸 **Up to 95% less burned** on every comeback
+- 🧮 **Push 10 billion tokens through Claude? Ember hands about 9.5 billion of them back to you.**
+- 🆓 **Free, open source, one install.** No account, no catch.
+- 🤝 **Pairs perfectly with the free tokens trick:** get your tokens free, then stop burning them.
+
+---
 
 **Keep your Claude Code session warm while you step away.**
 
