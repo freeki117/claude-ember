@@ -11,6 +11,33 @@ Ember keeps the fire lit. One tiny ping while you're gone: **about 35K tokens in
 - 🆓 **Free, open source, one install.** No account, no catch.
 - 🤝 **Pairs perfectly with the free tokens trick:** get your tokens free, then stop burning them.
 
+## The problem nobody tells you about
+
+**Every time you leave a Claude Code session for more than an hour, Anthropic stops keeping a warm copy of it on their servers.** When you come back and type one message, Claude has to read your ENTIRE conversation again from scratch, and you pay for every word of it. On a big session that's up to about **1 million tokens**, just to remember what it already knew.
+
+It happens quietly in the background. Nothing tells you. I used Claude every day for 7 months before I found out.
+
+## The fix: Ember
+
+I built a system that pings your session at about **55 minutes**. That one tiny message resets the 1-hour timer, so the warm copy never expires.
+
+- Pick how many hours: `/ember 8` keeps a session warm for **8 hours** while barely using any tokens.
+- Come back any time and keep prompting. It's as if you never left: the session is still cached on Anthropic's servers.
+- No more paying to re-read your own context **20 times a day**.
+
+## The science, in plain words
+
+Here are the words engineers use, with what they mean:
+
+- **Prompt cache** (a saved copy of your conversation that Anthropic keeps on their servers, so Claude doesn't have to process it all again every message). Claude Code uses it on every message.
+- **Context window** (everything Claude is holding right now: your messages, its replies, every file it read). On a long session this gets close to 1 million tokens.
+- **Cache TTL of 1 hour** (TTL = "time to live": how long the saved copy lasts after it was last used). On a Claude subscription it's one hour, and every message restarts that clock.
+- **Cache hit / warm** (the saved copy is still there). Your next message only pays a small "read" price, about a tenth of normal.
+- **Cache miss / cold start** (the copy expired). The whole context window gets sent and written into the cache again, at full price. In our own sessions, one cold comeback on a ~960K-token session cost **928K fresh tokens**.
+- **Keep-warm ping** (one tiny message before the hour runs out). It costs a cheap cache read, about **35K tokens instead of 1.3 to 1.5 million**, and restarts the 1-hour clock.
+
+The full math and the receipts are further down.
+
 ---
 
 **Keep your Claude Code session warm while you step away.**
