@@ -30,6 +30,11 @@ What that costs on Claude Opus 5.5, from Anthropic's [pricing page](https://plat
 
 That's the 40x. On a subscription you don't see a bill, but the work is the same: a cold re-write is 40 warm re-reads.
 
+**What one Ember tick costs.** A tick is two small API calls that read the conversation from the cache, plus about 5K new
+tokens (Claude Code adds the `/loop` instructions again on each tick). On that 600K-token conversation: about **$0.28 per
+tick**. One cold re-write ($4.80) pays for about 17 ticks, which is about 15 hours of Ember. So arm it for about as long as
+you'll be away, not longer.
+
 ## What Ember does
 
 Ember uses Claude Code's own self-paced [`/loop`](https://code.claude.com/docs/en/scheduled-tasks). Each tick is one short
@@ -78,9 +83,13 @@ Arm it right before you walk away, in the session you'll come back to.
 
 ## Our numbers (measured, not promised)
 
-We ran an earlier version of this on our own Claude Code sessions for two days: Claude Opus 5.5, a Claude Max plan,
-conversations of about 600K to 700K tokens when they went idle. From the sessions' own usage logs, priced at Anthropic's
-list prices:
+**Ember itself, in a fresh Claude Code session** (Claude Max plan, Opus 5.5, about 120K tokens of context): every tick read
+the conversation from the 1-hour cache (about 127K tokens read, about 4.6K written), fired within about 25 seconds of its
+scheduled time, and the loop stopped by itself after its last tick.
+
+**Our earlier keep-warm tool**, which we ran on our own sessions for two days (Opus 5.5, a Claude Max plan, conversations of
+about 600K to 700K tokens when they went idle). It used one call per turn, where an Ember tick uses two, so an Ember tick costs
+roughly twice what these did. From the sessions' own usage logs, priced at Anthropic's list prices:
 
 | | Median |
 |---|---|
@@ -88,8 +97,8 @@ list prices:
 | One cold re-wake, the re-write alone | 1.33M-1.47M input-equivalent tokens (about $5.30-$5.90) |
 | Keep-warm turns that held the cache | 94 of 95 |
 
-So one cold wake costs about as much as 36 to 40 keep-warm turns: roughly 33 to 37 hours of keeping that session warm.
-Your numbers depend on your model, your plan and how big your conversation is.
+So one cold wake cost about as much as 36 to 40 of those turns. Your numbers depend on your model, your plan and how big
+your conversation is.
 
 ## When Ember won't help (read this)
 
@@ -99,7 +108,9 @@ Your numbers depend on your model, your plan and how big your conversation is.
   writes cost 2x the input price instead of 1.25x. Ember never changes your settings for you.
 - **Small conversations.** At 20K tokens a cold re-write costs cents. Ember pays off on long sessions.
 - **Sessions you won't come back to.** Don't keep them warm. Close them.
-- **Each tick adds two short lines** to the conversation (a few hundred tokens over a whole day).
+- **Each tick makes the conversation a little longer** (about 5K tokens: the `/loop` instructions plus one short line), so
+  a full 12-hour window adds about 65K tokens.
+- **You won't come back for a day or more.** Past about 15 hours of ticks, a cold re-write is cheaper. Ember stops at 12.
 
 ## What Ember never does
 

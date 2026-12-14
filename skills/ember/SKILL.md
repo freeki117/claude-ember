@@ -45,10 +45,10 @@ When a loop iteration's prompt starts with `Ember keep-warm tick`:
 2. Read `Ticks left after this one: N`.
    - If N is 0: end the loop (schedule no further wakeup; use the loop's stop) and reply with exactly one line:
      `🔥 Ember done: the keep-warm window is over. Your next message after the cache hour re-writes the conversation as usual.`
-   - Otherwise reply with exactly one line, `🔥 Ember · keeping warm ({N} ticks left)`, and schedule the next wakeup with the
-     prompt rewritten to `Ticks left after this one: {N-1}` (everything else unchanged), after **3300 seconds** (55 minutes:
-     just inside the one-hour cache), or **120 seconds** when the prompt says `(test)`. Mark the iteration as a no-op
-     (nothing changed) if the scheduler asks.
+   - Otherwise schedule the next wakeup the way the loop asks (its prompt passed back as the loop expects), with
+     `Ticks left after this one: {N-1}` (everything else unchanged), after **3300 seconds** (55 minutes: just inside the
+     one-hour cache), or **120 seconds** when the prompt says `(test)`, marked as a no-op (nothing changed). Then reply with
+     exactly one line: `🔥 Ember · keeping warm ({N} ticks left)`.
 
 ## off
 End the Ember loop if one is running (stop its pending wakeup; if the loop tool is not available in this turn, tell the user
